@@ -32,7 +32,7 @@
             
         <div className={`container ${styles.inner}`}>
             <div className={styles.topRow}>
-            <span>01 / SELECTED WORK</span>
+            <span>02 / SELECTED WORK</span>
             <span>PRODUCT / WEB APP</span>
             </div>
 
@@ -99,6 +99,11 @@
 
             <a href="https://github.com/Adebayo114/InviteWave">
                 GITHUB ↗
+            </a>
+
+
+            <a href="/work/invitewave#demo">
+                WATCH DEMO ▷
             </a>
             </div>
            <ProjectReaction projectId="invitewave" />

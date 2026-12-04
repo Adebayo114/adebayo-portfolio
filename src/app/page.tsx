@@ -7,12 +7,14 @@ import Skills from "@/components/sections/Skills";
 import Contact from "@/components/sections/Contact";
 import ProjectArchive from "@/components/sections/ProjectArchive";
 import InviteWaveShowcase from "@/components/sections/InviteWaveShowcase";
+import BeyondTheMapShowcase from "@/components/sections/BeyondTheMapShowcase";
 export default function Home() {
   return (
     <>
       <Navbar />
       <main>
         <Hero />
+        <BeyondTheMapShowcase />
         <InviteWaveShowcase />
         <DynaQuiz />
         <About />

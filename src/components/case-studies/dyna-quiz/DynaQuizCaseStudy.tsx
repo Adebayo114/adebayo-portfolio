@@ -6,7 +6,7 @@
         <main className={styles.caseStudy}>
         <nav className={`container ${styles.nav}`}>
             <Link href="/">← BACK TO PORTFOLIO</Link>
-            <span>CASE STUDY / 02</span>
+            <span>CASE STUDY / 03</span>
         </nav>
 
         <section className={`container ${styles.hero}`}>
@@ -22,7 +22,7 @@
             <div className={styles.projectInfo}>
             <div>
                 <span>ROLE</span>
-                <p>Frontend Developer</p>
+                <p><p>Founder & Software Developer</p></p>
             </div>
 
             <div>
