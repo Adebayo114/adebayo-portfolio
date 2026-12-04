@@ -8,7 +8,7 @@
         <div className={`container ${styles.inner}`}>
 
             <div className={styles.topRow}>
-            <span>02 / SELECTED WORK</span>
+            <span>03 / SELECTED WORK</span>
             <span>INTERACTIVE EXPERIENCE</span>
             </div>
 

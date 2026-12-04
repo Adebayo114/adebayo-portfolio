@@ -1,167 +1,175 @@
-    "use client";
 
-    import { useEffect, useState } from "react";
-    import {
-    doc,
-    getDoc,
-    setDoc,
-    updateDoc,
-    } from "firebase/firestore";
+"use client";
 
-    import { db } from "@/lib/firebase";
-    import styles from "./ProjectReaction.module.css";
+import { useEffect, useState } from "react";
+import {
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+} from "firebase/firestore";
 
-    type Reaction = "like" | "impressive" | "love";
+import { db } from "@/lib/firebase";
+import styles from "./ProjectReaction.module.css";
 
-    type Props = {
-    projectId: string;
-    };
+type Reaction = "like" | "impressive" | "love";
 
-    type Counts = {
-    like: number;
-    impressive: number;
-    love: number;
-    };
+type Props = {
+  projectId: string;
+};
 
-    export default function ProjectReaction({ projectId }: Props) {
-    const [reaction, setReaction] = useState<Reaction | null>(null);
-    const [counts, setCounts] = useState<Counts>({
-        like: 0,
-        impressive: 0,
-        love: 0,
-    });
+type Counts = {
+  like: number;
+  impressive: number;
+  love: number;
+};
 
-    useEffect(() => {
-        async function loadReactions() {
+export default function ProjectReaction({ projectId }: Props) {
+  const [reaction, setReaction] = useState<Reaction | null>(null);
+
+  const [counts, setCounts] = useState<Counts>({
+    like: 0,
+    impressive: 0,
+    love: 0,
+  });
+
+  // Load existing reactions
+  useEffect(() => {
+    async function loadReactions() {
+      try {
+        const saved = localStorage.getItem(
+          `portfolio-reaction-${projectId}`
+        ) as Reaction | null;
+
+        if (saved) {
+          setReaction(saved);
+        }
+
         const ref = doc(db, "projectReactions", projectId);
         const snapshot = await getDoc(ref);
 
         if (snapshot.exists()) {
-            const data = snapshot.data() as Partial<Counts>;
+          const data = snapshot.data() as Partial<Counts>;
 
-            setCounts({
+          setCounts({
             like: data.like ?? 0,
             impressive: data.impressive ?? 0,
             love: data.love ?? 0,
-            });
+          });
         }
-
-        const saved = localStorage.getItem(
-            `portfolio-reaction-${projectId}`
-        ) as Reaction | null;
-
-        if (saved) {
-            setReaction(saved);
-        }
-        }
-
-        loadReactions();
-    }, [projectId]);
-
-async function handleReaction(nextReaction: Reaction) {
-  try {
-    const ref = doc(db, "projectReactions", projectId);
-
-    const previousReaction = reaction;
-
-    if (previousReaction === nextReaction) {
-      return;
+      } catch (error) {
+        console.warn(
+          "Unable to load project reactions:",
+          error
+        );
+      }
     }
 
-    const snapshot = await getDoc(ref);
+    loadReactions();
+  }, [projectId]);
 
-    let currentCounts: Counts = {
-      like: 0,
-      impressive: 0,
-      love: 0,
-    };
+  // Handle user reactions
+  async function handleReaction(nextReaction: Reaction) {
+    try {
+      const ref = doc(db, "projectReactions", projectId);
 
-    if (snapshot.exists()) {
-      const data = snapshot.data() as Partial<Counts>;
+      const previousReaction = reaction;
 
-      currentCounts = {
-        like: data.like ?? 0,
-        impressive: data.impressive ?? 0,
-        love: data.love ?? 0,
+      if (previousReaction === nextReaction) {
+        return;
+      }
+
+      const snapshot = await getDoc(ref);
+
+      let currentCounts: Counts = {
+        like: 0,
+        impressive: 0,
+        love: 0,
       };
-    } else {
-      await setDoc(ref, currentCounts);
+
+      if (snapshot.exists()) {
+        const data = snapshot.data() as Partial<Counts>;
+
+        currentCounts = {
+          like: data.like ?? 0,
+          impressive: data.impressive ?? 0,
+          love: data.love ?? 0,
+        };
+      } else {
+        await setDoc(ref, currentCounts);
+      }
+
+      const updatedCounts = { ...currentCounts };
+
+      if (
+        previousReaction &&
+        updatedCounts[previousReaction] > 0
+      ) {
+        updatedCounts[previousReaction] -= 1;
+      }
+
+      updatedCounts[nextReaction] += 1;
+
+      await updateDoc(ref, updatedCounts);
+
+      setCounts(updatedCounts);
+      setReaction(nextReaction);
+
+      localStorage.setItem(
+        `portfolio-reaction-${projectId}`,
+        nextReaction
+      );
+    } catch (error) {
+      console.warn("Firebase reaction error:", error);
     }
-
-    const updatedCounts = { ...currentCounts };
-
-    // only subtract if that reaction is actually above 0
-    if (
-      previousReaction &&
-      updatedCounts[previousReaction] > 0
-    ) {
-      updatedCounts[previousReaction] -= 1;
-    }
-
-    updatedCounts[nextReaction] += 1;
-
-    await updateDoc(ref, updatedCounts);
-
-    setCounts(updatedCounts);
-    setReaction(nextReaction);
-
-    localStorage.setItem(
-      `portfolio-reaction-${projectId}`,
-      nextReaction
-    );
-  } catch (error) {
-    console.error("Firebase reaction error:", error);
   }
+
+  const total =
+    counts.like +
+    counts.impressive +
+    counts.love;
+
+  return (
+    <div className={styles.wrapper}>
+      <div className={styles.heading}>
+        <span>YOU&apos;VE SEEN THE BUILD.</span>
+        <h3>WHAT DO YOU THINK?</h3>
+      </div>
+
+      <div className={styles.reactions}>
+        <button
+          className={reaction === "like" ? styles.active : ""}
+          onClick={() => handleReaction("like")}
+        >
+          <span className={styles.icon}>♡</span>
+          LIKE IT
+          <span>{counts.like}</span>
+        </button>
+
+        <button
+          className={
+            reaction === "impressive" ? styles.active : ""
+          }
+          onClick={() => handleReaction("impressive")}
+        >
+          <span className={styles.icon}>✦</span>
+          IMPRESSIVE
+          <span>{counts.impressive}</span>
+        </button>
+
+        <button
+          className={reaction === "love" ? styles.active : ""}
+          onClick={() => handleReaction("love")}
+        >
+          <span className={styles.icon}>♥</span>
+          LOVE IT
+          <span>{counts.love}</span>
+        </button>
+      </div>
+
+      <span className={styles.count}>
+        {total} {total === 1 ? "REACTION" : "REACTIONS"}
+      </span>
+    </div>
+  );
 }
-
-    const total =
-        counts.like +
-        counts.impressive +
-        counts.love;
-
-    return (
-        <div className={styles.wrapper}>
-        <div className={styles.heading}>
-            <span>YOU&apos;VE SEEN THE BUILD.</span>
-            <h3>WHAT DO YOU THINK?</h3>
-        </div>
-
-        <div className={styles.reactions}>
-            <button
-            className={reaction === "like" ? styles.active : ""}
-            onClick={() => handleReaction("like")}
-            >
-            <span className={styles.icon}>♡</span>
-            LIKE IT
-            <span>{counts.like}</span>
-            </button>
-
-            <button
-            className={
-                reaction === "impressive"
-                ? styles.active
-                : ""
-            }
-            onClick={() => handleReaction("impressive")}
-            >
-            <span className={styles.icon}>✦</span>
-            IMPRESSIVE
-            <span>{counts.impressive}</span>
-            </button>
-
-            <button
-            className={reaction === "love" ? styles.active : ""}
-            onClick={() => handleReaction("love")}
-            >
-            <span className={styles.icon}>♥</span>
-            LOVE IT
-            <span>{counts.love}</span>
-            </button>
-        </div>
-
-        <span className={styles.count}>
-            {total} {total === 1 ? "REACTION" : "REACTIONS"}
-        </span>
-        </div>
-    );
-    }

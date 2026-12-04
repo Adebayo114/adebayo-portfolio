@@ -1,0 +1,142 @@
+
+    /* BEYOND THE MAP — CUSTOM HERO */
+
+    .title.title {
+    font-size: clamp(4.5rem, 11vw, 11rem);
+    line-height: 0.88;
+    letter-spacing: -0.075em;
+    font-weight: 500;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 900px) {
+    .title.title {
+        font-size: clamp(4rem, 13vw, 8rem);
+    }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+    .title.title {
+        font-size: clamp(2.8rem, 13vw, 5.5rem);
+        line-height: 0.95;
+    }
+    }
+
+
+    /* PRODUCT EXPERIENCE GALLERY */
+
+    .gallery {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+    border-top: 1px solid var(--border);
+    }
+
+    .galleryHeading {
+    margin-bottom: 5rem;
+    }
+
+    .galleryHeading span,
+    .galleryCaption span {
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    }
+
+    .galleryHeading h2 {
+    margin-top: 1.5rem;
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+    }
+
+    .galleryHeading p {
+    margin-top: 2rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    }
+
+    .galleryItem {
+    margin-bottom: 6rem;
+    }
+
+    .galleryItem:last-child {
+    margin-bottom: 0;
+    }
+
+    .galleryImage {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    }
+
+    .galleryImage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.6s ease;
+    }
+
+    .galleryImage:hover img {
+    transform: scale(1.025);
+    }
+
+    .galleryCaption {
+    display: grid;
+    grid-template-columns: 0.15fr 1fr 1fr;
+    gap: 3rem;
+    padding-top: 2rem;
+    }
+
+    .galleryCaption h3 {
+    margin-top: 0.8rem;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    }
+
+    .galleryCaption p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    }
+
+    @media (max-width: 900px) {
+    .galleryCaption {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    }
+
+    @media (max-width: 600px) {
+    .gallery {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    .galleryHeading {
+        margin-bottom: 3rem;
+    }
+
+    .galleryItem {
+        margin-bottom: 4rem;
+    }
+
+    .galleryImage {
+        border-radius: 12px;
+    }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+    .galleryImage img {
+        transition: none;
+    }
+
+    .galleryImage:hover img {
+        transform: none;
+    }
+    }

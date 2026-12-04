@@ -1,5 +1,6 @@
     import styles from "./InviteWaveCaseStudy.module.css";
     import Link from "next/link";
+    import ProjectVideo from "@/components/ui/ProjectVideo";
     import NextImage from "next/image";
     export default function InviteWaveCaseStudy() {
     return (
@@ -8,7 +9,7 @@
         <nav className={`container ${styles.nav}`}>
             <Link href="/">← BACK TO PORTFOLIO</Link>
 
-            <span>CASE STUDY / 01</span>
+            <span>CASE STUDY / 02</span>
         </nav>
 
         {/* HERO */}
@@ -26,7 +27,7 @@
             <div className={styles.projectInfo}>
             <div>
                 <span>ROLE</span>
-                <p>Frontend Developer</p>
+                <p>Founder & Software Developer</p>
             </div>
 
             <div>
@@ -171,6 +172,15 @@
             </article>
             </div>
         </section>
+
+
+        <ProjectVideo
+        title="From discovery to attendance."
+        description="See how InviteWave simplifies discovering, creating, sharing and managing events through a modern and intuitive experience."
+        video="/videos/invitewave.mp4"
+        poster="/images/projects/invitewave/hero.png"
+        />
+
 
         {/* TECHNICAL */}
         <section className={`container ${styles.storySection}`}>
